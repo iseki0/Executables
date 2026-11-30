@@ -7,6 +7,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlin.test.fail
 
 class GoVersionTest {
     val base = "src/fileAccessTest/resources/go-version-tc"
@@ -100,7 +101,11 @@ class GoVersionTest {
     fun testAllVersions() {
         for ((file, version) in files) {
             val path = "$base/$file"
-            val sbom = assertNotNull(FileFormat.open(path), file).use { GoSBom.readFrom(it) }
+            val sbom = try {
+                assertNotNull(FileFormat.open(path), file).use { GoSBom.readFrom(it) }
+            } catch (e: SBomReadingException) {
+                fail("Could not read Go build information from $file: ${e.message}", e)
+            }
             assertEquals(version, sbom.version, file)
 
             val (_, release, os, arch) = file.removeSuffix(".exe").split('_')

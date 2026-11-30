@@ -41,7 +41,7 @@ internal class MemReader(val dataAccessor: DataAccessor) {
             val fOff = segment.fOff
             val fSize = segment.fSize
             // skip if the segment is before the pos totally
-            if (vOff + fSize < pos0) continue
+            if (vOff + fSize <= pos0) continue
             // no more segments to read, the current one is out of range
             if (vOff >= endVAddr) break
             // fill the gap with zero
@@ -52,7 +52,6 @@ internal class MemReader(val dataAccessor: DataAccessor) {
             }
             // vSkip is the bytes we should skip in the memory
             val vSkip = pos0 - vOff
-            pos0 += vSkip
             check(fOff + vSkip <= Long.MAX_VALUE.toULong())
             val bytesWeShouldRead = min(fSize - vSkip, (len - (off0 - off)).toULong()).toInt()
             check(bytesWeShouldRead >= 0)

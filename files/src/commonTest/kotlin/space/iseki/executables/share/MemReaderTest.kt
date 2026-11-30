@@ -8,6 +8,30 @@ import kotlin.test.assertFailsWith
 class MemReaderTest {
 
     @Test
+    fun readStartsAtAdjacentSegmentBoundary() {
+        val reader = MemReader(ByteArrayDataAccessor(byteArrayOf(1, 2, 3, 4, 5)))
+        reader.mapMemory(vOff = 0x10u, fOff = 0u, fSize = 2u)
+        reader.mapMemory(vOff = 0x12u, fOff = 2u, fSize = 3u)
+
+        val buf = ByteArray(3)
+        reader.read(pos = 0x12u, buf = buf, off = 0, len = buf.size)
+
+        assertContentEquals(byteArrayOf(3, 4, 5), buf)
+    }
+
+    @Test
+    fun readCrossesAdjacentSegmentBoundaryFromInsidePreviousSegment() {
+        val reader = MemReader(ByteArrayDataAccessor(byteArrayOf(1, 2, 3, 4, 5)))
+        reader.mapMemory(vOff = 0x10u, fOff = 0u, fSize = 2u)
+        reader.mapMemory(vOff = 0x12u, fOff = 2u, fSize = 3u)
+
+        val buf = ByteArray(4)
+        reader.read(pos = 0x11u, buf = buf, off = 0, len = buf.size)
+
+        assertContentEquals(byteArrayOf(2, 3, 4, 5), buf)
+    }
+
+    @Test
     fun readFillsUnmappedGapsWithZeroesAcrossSegments() {
         val reader = MemReader(ByteArrayDataAccessor(byteArrayOf(1, 2, 3, 4, 5, 6)))
         reader.mapMemory(vOff = 0x10u, fOff = 0u, fSize = 2u)
