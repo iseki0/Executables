@@ -4,17 +4,17 @@ on:
   push:
     branches:
       - 'master'
-      - 'ci/*'
-      - 'feat/*'
-      - 'fix/*'
-      - 'refactor/*'
-      - 'cursor/*'
   pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     strategy:
-      fail-fast: false
+      fail-fast: true
       matrix:
         os: [ windows-latest, macos-latest, ubuntu-latest ]
     runs-on: ${{ matrix.os }}
@@ -28,20 +28,13 @@ jobs:
           server-id: github # Value of the distributionManagement/repository/id field of the pom.xml
           settings-path: ${{ github.workspace }} # location for the settings.xml file
       - name: Cache Konan
-        uses: actions/cache@v5
-        with:
-          enableCrossOsArchive: true
-          key: ${{ runner.os }}-gradle
-          path: |
-            ~/.konan
+        uses: ./.github/actions/cache-konan
       - name: Cache Yarn
+        if: ${{ matrix.os == 'ubuntu-latest' }}
         uses: actions/cache@v5
         with:
-          enableCrossOsArchive: true
-          key: ${{ runner.os }}-yarn-${{ hashFiles('**/package.json', '**/yarn.lock') }}
-          path: |
-            ~/.cache/yarn
-            ~/.yarn/cache
+          key: yarn-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('kotlin-js-store/**/yarn.lock') }}
+          path: ~/.cache/yarn
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v5
         with:
@@ -56,9 +49,15 @@ jobs:
         run: ./gradlew check --stacktrace
       - name: Run build - CrossCompilation
         if: ${{ matrix.os == 'ubuntu-latest' }}
-        run: ./gradlew check :executables-files:jvmJar dokkaGenerate --stacktrace -Pkotlin.native.enableKlibsCrossCompilation=true
+        run: >-
+          ./gradlew check :executables-files:jvmJar
+          :bin-tool:linkReleaseExecutableLinuxX64
+          :bin-tool:linkReleaseExecutableLinuxArm64
+          :bin-tool:linkReleaseExecutableMingwX64
+          :dokkaGenerate
+          --stacktrace -Pkotlin.native.enableKlibsCrossCompilation=true
       - name: Upload JVM and ABI validation artifacts
-        if: ${{ always() && matrix.os == 'ubuntu-latest' }}
+        if: ${{ !cancelled() && matrix.os == 'ubuntu-latest' }}
         uses: actions/upload-artifact@v5
         with:
           name: jvm-validation
@@ -66,56 +65,18 @@ jobs:
             files/build/libs/*jvm*.jar
             files/build/kotlin/abi
           if-no-files-found: warn
-
-  tool-build:
-    strategy:
-      matrix:
-        os: [ ubuntu-latest ]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v5
-      - name: Set up JDK
-        uses: actions/setup-java@v5
-        with:
-          java-version-file: '.java-version'
-          distribution: 'temurin'
-          server-id: github # Value of the distributionManagement/repository/id field of the pom.xml
-          settings-path: ${{ github.workspace }} # location for the settings.xml file
-      - name: Cache Konan
-        uses: actions/cache@v5
-        with:
-          enableCrossOsArchive: true
-          key: ${{ runner.os }}-gradle
-          path: |
-            ~/.konan
-      - name: Cache Yarn
-        uses: actions/cache@v5
-        with:
-          enableCrossOsArchive: true
-          key: ${{ runner.os }}-yarn-${{ hashFiles('**/package.json', '**/yarn.lock') }}
-          path: |
-            ~/.cache/yarn
-            ~/.yarn/cache
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v5
-        with:
-          cache-encryption-key: ${{ secrets.GradleEncryptionKey }} # openssl rand -base64 16
-          validate-wrappers: true
-          build-scan-publish: true
-          build-scan-terms-of-use-url: "https://gradle.com/terms-of-service"
-          build-scan-terms-of-use-agree: "yes"
-          gradle-version: wrapper
-      - name: Run build
-        run: ./gradlew :bin-tool:build --stacktrace
       - name: Upload build reports on failure
-        if: failure()
+        if: ${{ failure() && matrix.os == 'ubuntu-latest' }}
         uses: actions/upload-artifact@v5
         with:
           name: bin-tool-build-reports-${{ matrix.os }}
           path: bin-tool/build/reports
           if-no-files-found: warn
       - name: Upload built artifacts
+        if: ${{ matrix.os == 'ubuntu-latest' }}
         uses: actions/upload-artifact@v5
         with:
+          name: artifact
           path: bin-tool/build/bin/*/releaseExecutable
+          if-no-files-found: error
 

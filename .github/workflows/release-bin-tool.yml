@@ -12,7 +12,17 @@ jobs:
   build:
     strategy:
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        include:
+          - os: windows-latest
+            gradle-tasks: :bin-tool:linkReleaseExecutableMingwX64
+          - os: macos-latest
+            gradle-tasks: :bin-tool:linkReleaseExecutableMacosArm64
+          - os: ubuntu-latest
+            # Keep the existing MinGW tar.gz as well as the Windows job's zip.
+            gradle-tasks: >-
+              :bin-tool:linkReleaseExecutableLinuxX64
+              :bin-tool:linkReleaseExecutableLinuxArm64
+              :bin-tool:linkReleaseExecutableMingwX64
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
@@ -22,20 +32,9 @@ jobs:
           java-version-file: '.java-version'
           distribution: 'temurin'
       - name: Cache Konan
-        uses: actions/cache@v5
+        uses: ./.github/actions/cache-konan
         with:
-          enableCrossOsArchive: true
-          key: ${{ runner.os }}-gradle
-          path: |
-            ~/.konan
-      - name: Cache Yarn
-        uses: actions/cache@v5
-        with:
-          enableCrossOsArchive: true
-          key: ${{ runner.os }}-yarn-${{ hashFiles('**/package.json', '**/yarn.lock') }}
-          path: |
-            ~/.cache/yarn
-            ~/.yarn/cache
+          read-only: 'true'
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v5
         with:
@@ -47,10 +46,10 @@ jobs:
           gradle-version: wrapper
       - name: Build bin-tool
         if: runner.os != 'Windows'
-        run: ./gradlew :bin-tool:build --stacktrace
+        run: ./gradlew ${{ matrix.gradle-tasks }} --stacktrace
       - name: Build bin-tool
         if: runner.os == 'Windows'
-        run: .\gradlew.bat :bin-tool:build --stacktrace
+        run: .\gradlew.bat ${{ matrix.gradle-tasks }} --stacktrace
       - name: Package release assets
         if: runner.os != 'Windows'
         shell: bash

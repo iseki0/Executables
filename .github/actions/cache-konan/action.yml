@@ -1,0 +1,81 @@
+name: Cache Kotlin/Native toolchain
+description: Reuse Kotlin/Native downloads and caches for the current host and compiler version.
+
+inputs:
+  read-only:
+    description: Restore the cache without saving changes at the end of the job.
+    required: false
+    default: 'false'
+
+runs:
+  using: composite
+  steps:
+    - name: Resolve Kotlin/Native cache key
+      id: key
+      shell: bash
+      env:
+        CACHE_OS: ${{ runner.os }}
+        CACHE_ARCH: ${{ runner.arch }}
+        CONFIG_HASH: ${{ hashFiles('gradle/libs.versions.toml', '**/*.gradle.kts', 'gradle.properties', 'gradle/wrapper/gradle-wrapper.properties') }}
+        READ_ONLY: ${{ inputs.read-only }}
+      run: |
+        set -euo pipefail
+        case "$READ_ONLY" in
+          true|false) ;;
+          *) printf '%s\n' '::error::read-only must be true or false'; exit 1 ;;
+        esac
+
+        # Read the pinned version without evaluating any version-catalog contents.
+        if ! kotlin_version="$(awk '
+          { sub(/\r$/, "") }
+          /^[[:space:]]*\[/ {
+            in_versions = ($0 ~ /^[[:space:]]*\[versions\][[:space:]]*(#.*)?$/)
+            if (in_versions) sections++
+            next
+          }
+          in_versions && /^[[:space:]]*(kotlin|"kotlin"|\047kotlin\047)([[:space:]]|=)/ {
+            definitions++
+            value = $0
+            sub(/^[[:space:]]*(kotlin|"kotlin"|\047kotlin\047)[[:space:]]*=[[:space:]]*/, "", value)
+            quote = substr(value, 1, 1)
+            if (quote != "\"" && quote != "\047") { invalid = 1; next }
+            value = substr(value, 2)
+            closing_quote = index(value, quote)
+            if (!closing_quote) { invalid = 1; next }
+            version = substr(value, 1, closing_quote - 1)
+            suffix = substr(value, closing_quote + 1)
+            if (version !~ /^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z]+)*$/ ||
+                suffix !~ /^[[:space:]]*(#.*)?$/) invalid = 1
+          }
+          END {
+            if (sections != 1 || definitions != 1 || invalid) exit 1
+            print version
+          }
+        ' gradle/libs.versions.toml)"; then
+          printf '%s\n' '::error::Expected one quoted Kotlin version in [versions] of gradle/libs.versions.toml'
+          exit 1
+        fi
+
+        if [[ ! "$CONFIG_HASH" =~ ^[0-9a-f]{64}$ ]]; then
+          printf '%s\n' '::error::Could not hash Kotlin/Native build configuration'
+          exit 1
+        fi
+        # A distinct delimiter also isolates stable versions from their prereleases.
+        cache_prefix="konan-v2|${CACHE_OS}|${CACHE_ARCH}|${kotlin_version}|"
+        printf 'key=%s%s\nrestore-prefix=%s\n' "$cache_prefix" "$CONFIG_HASH" "$cache_prefix" >> "$GITHUB_OUTPUT"
+
+    - name: Restore and save Kotlin/Native cache
+      if: ${{ inputs.read-only == 'false' }}
+      uses: actions/cache@v5
+      with:
+        path: ~/.konan
+        key: ${{ steps.key.outputs.key }}
+        restore-keys: ${{ steps.key.outputs.restore-prefix }}
+
+    - name: Restore Kotlin/Native cache
+      if: ${{ inputs.read-only == 'true' }}
+      uses: actions/cache/restore@v5
+      with:
+        path: ~/.konan
+        key: ${{ steps.key.outputs.key }}
+        restore-keys: ${{ steps.key.outputs.restore-prefix }}

@@ -146,4 +146,4 @@ These rules are important for anyone operating in this repository.
 - Preserve multiplatform structure; platform-specific file access code is intentionally split by target capability.
 - `files` uses Kotlin ABI validation with committed baselines in `files/api/executables-files.api` and `files/api/executables-files.klib.api`. If public API changes intentionally, update the baselines and commit them with the code change.
 - ABI validation is enforced through Linux CI. When diagnosing ABI failures, prefer simulating CI with `GITHUB_ACTIONS=true`, `RUNNER_OS=Linux`, and `-Pkotlin.native.enableKlibsCrossCompilation=true`.
-- A green `build` matrix does not always mean the full workflow is done; also wait for follow-up jobs such as `tool-build` when monitoring `Build` workflow completion.
+- When monitoring `Build`, wait for every platform job and verify the Linux CLI release artifact upload. The Linux job runs CLI release linking together with the full validation tasks.
