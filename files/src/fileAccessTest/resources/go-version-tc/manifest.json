@@ -1,0 +1,874 @@
+{
+  "toolchains": {
+    "metadata_url": "https://go.dev/dl/?mode=json&include=all",
+    "release_history_url": "https://go.dev/doc/devel/release",
+    "verified_on": "2026-11-30",
+    "host": "linux/amd64",
+    "toolchains": [
+      {
+        "version": "go1.25.14",
+        "release_date": "2026-08-19",
+        "url": "https://go.dev/dl/go1.25.14.linux-amd64.tar.gz",
+        "sha256": "a21ae5633a269bcd7e90cf767e48225633795e99d831742cbf3397064fee7712",
+        "size_bytes": 59909419
+      },
+      {
+        "version": "go1.26.11",
+        "release_date": "2026-11-10",
+        "url": "https://go.dev/dl/go1.26.11.linux-amd64.tar.gz",
+        "sha256": "9849f4e04ee35303714e34fbc3ac8ab44ea3e448a95aa182f91e3b9b79c710ec",
+        "size_bytes": 66999944
+      },
+      {
+        "version": "go1.27.4",
+        "release_date": "2026-11-10",
+        "url": "https://go.dev/dl/go1.27.4.linux-amd64.tar.gz",
+        "sha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840",
+        "size_bytes": 70680823
+      }
+    ]
+  },
+  "source_sha256": {
+    "main.go": "d2ff62de220d867a7a995a50aab15a2764a110e209bc9773f293aefbc9c948c1",
+    "go.mod": "7154bb1cec271f1e7115f0588d7c4bc81c654df79faeef7a5a9930e1462c678b",
+    "inspect/main.go": "731a08f89b6b908cb8b89e93cfee6c6be4fc14054107dbc3102077568dd45b71"
+  },
+  "build_flags": [
+    "-trimpath",
+    "-buildvcs=false",
+    "-ldflags=-s -w"
+  ],
+  "environment": {
+    "CGO_ENABLED": "0",
+    "GOAMD64": "v1",
+    "GOARM64": "v8.0"
+  },
+  "build_info_reader": {
+    "package": "debug/buildinfo",
+    "go_version": "go1.27.4"
+  },
+  "fixtures": [
+    {
+      "file": "hello_1.25_darwin_amd64",
+      "sha256": "df25aea77064de00926fcc0621998f48848358e8022c1cd6657e4ef4138f6e69",
+      "size_bytes": 1056096,
+      "build_info": {
+        "GoVersion": "go1.25.14",
+        "Path": "example.com/executables/go-version-fixture",
+        "Main": {
+          "Path": "example.com/executables/go-version-fixture",
+          "Version": "(devel)"
+        },
+        "Settings": [
+          {
+            "Key": "-buildmode",
+            "Value": "exe"
+          },
+          {
+            "Key": "-compiler",
+            "Value": "gc"
+          },
+          {
+            "Key": "-trimpath",
+            "Value": "true"
+          },
+          {
+            "Key": "CGO_ENABLED",
+            "Value": "0"
+          },
+          {
+            "Key": "GOARCH",
+            "Value": "amd64"
+          },
+          {
+            "Key": "GOOS",
+            "Value": "darwin"
+          },
+          {
+            "Key": "GOAMD64",
+            "Value": "v1"
+          }
+        ]
+      }
+    },
+    {
+      "file": "hello_1.25_darwin_arm64",
+      "sha256": "5a1fe9e2cd9298a3351cce92735a529a8aba8c69d1a4dadcd97cd306717617f3",
+      "size_bytes": 1060642,
+      "build_info": {
+        "GoVersion": "go1.25.14",
+        "Path": "example.com/executables/go-version-fixture",
+        "Main": {
+          "Path": "example.com/executables/go-version-fixture",
+          "Version": "(devel)"
+        },
+        "Settings": [
+          {
+            "Key": "-buildmode",
+            "Value": "exe"
+          },
+          {
+            "Key": "-compiler",
+            "Value": "gc"
+          },
+          {
+            "Key": "-trimpath",
+            "Value": "true"
+          },
+          {
+            "Key": "CGO_ENABLED",
+            "Value": "0"
+          },
+          {
+            "Key": "GOARCH",
+            "Value": "arm64"
+          },
+          {
+            "Key": "GOOS",
+            "Value": "darwin"
+          },
+          {
+            "Key": "GOARM64",
+            "Value": "v8.0"
+          }
+        ]
+      }
+    },
+    {
+      "file": "hello_1.25_linux_amd64",
+      "sha256": "31f46f24da6bd8dcc4106bc4aad383c8998aa6fedb43ee3f2118e9f834d0bdba",
+      "size_bytes": 1065144,
+      "build_info": {
+        "GoVersion": "go1.25.14",
+        "Path": "example.com/executables/go-version-fixture",
+        "Main": {
+          "Path": "example.com/executables/go-version-fixture",
+          "Version": "(devel)"
+        },
+        "Settings": [
+          {
+            "Key": "-buildmode",
+            "Value": "exe"
+          },
+          {
+            "Key": "-compiler",
+            "Value": "gc"
+          },
+          {
+            "Key": "-trimpath",
+            "Value": "true"
+          },
+          {
+            "Key": "CGO_ENABLED",
+            "Value": "0"
+          },
+          {
+            "Key": "GOARCH",
+            "Value": "amd64"
+          },
+          {
+            "Key": "GOOS",
+            "Value": "linux"
+          },
+          {
+            "Key": "GOAMD64",
+            "Value": "v1"
+          }
+        ]
+      }
+    },
+    {
+      "file": "hello_1.25_linux_arm64",
+      "sha256": "092374cdc54be09211c4b86f7f2cb2a1d8a0cf2e32e41accf1134463d28cead5",
+      "size_bytes": 1114296,
+      "build_info": {
+        "GoVersion": "go1.25.14",
+        "Path": "example.com/executables/go-version-fixture",
+        "Main": {
+          "Path": "example.com/executables/go-version-fixture",
+          "Version": "(devel)"
+        },
+        "Settings": [
+          {
+            "Key": "-buildmode",
+            "Value": "exe"
+          },
+          {
+            "Key": "-compiler",
+            "Value": "gc"
+          },
+          {
+            "Key": "-trimpath",
+            "Value": "true"
+          },
+          {
+            "Key": "CGO_ENABLED",
+            "Value": "0"
+          },
+          {
+            "Key": "GOARCH",
+            "Value": "arm64"
+          },
+          {
+            "Key": "GOOS",
+            "Value": "linux"
+          },
+          {
+            "Key": "GOARM64",
+            "Value": "v8.0"
+          }
+        ]
+      }
+    },
+    {
+      "file": "hello_1.25_windows_amd64.exe",
+      "sha256": "e580eab2fd7bddb1d44a42d2526b6ebc6c0a2bc57ebec0435105980b0d1bb2d5",
+      "size_bytes": 1071616,
+      "build_info": {
+        "GoVersion": "go1.25.14",
+        "Path": "example.com/executables/go-version-fixture",
+        "Main": {
+          "Path": "example.com/executables/go-version-fixture",
+          "Version": "(devel)"
+        },
+        "Settings": [
+          {
+            "Key": "-buildmode",
+            "Value": "exe"
+          },
+          {
+            "Key": "-compiler",
+            "Value": "gc"
+          },
+          {
+            "Key": "-trimpath",
+            "Value": "true"
+          },
+          {
+            "Key": "CGO_ENABLED",
+            "Value": "0"
+          },
+          {
+            "Key": "GOARCH",
+            "Value": "amd64"
+          },
+          {
+            "Key": "GOOS",
+            "Value": "windows"
+          },
+          {
+            "Key": "GOAMD64",
+            "Value": "v1"
+          }
+        ]
+      }
+    },
+    {
+      "file": "hello_1.25_windows_arm64.exe",
+      "sha256": "375ae2b742ee3f91c5b94622ae5d96d167bab6b0ccef03ca45f3eaf1dd971474",
+      "size_bytes": 1029120,
+      "build_info": {
+        "GoVersion": "go1.25.14",
+        "Path": "example.com/executables/go-version-fixture",
+        "Main": {
+          "Path": "example.com/executables/go-version-fixture",
+          "Version": "(devel)"
+        },
+        "Settings": [
+          {
+            "Key": "-buildmode",
+            "Value": "exe"
+          },
+          {
+            "Key": "-compiler",
+            "Value": "gc"
+          },
+          {
+            "Key": "-trimpath",
+            "Value": "true"
+          },
+          {
+            "Key": "CGO_ENABLED",
+            "Value": "0"
+          },
+          {
+            "Key": "GOARCH",
+            "Value": "arm64"
+          },
+          {
+            "Key": "GOOS",
+            "Value": "windows"
+          },
+          {
+            "Key": "GOARM64",
+            "Value": "v8.0"
+          }
+        ]
+      }
+    },
+    {
+      "file": "hello_1.26_darwin_amd64",
+      "sha256": "456bd718806244f0f80927f1df6479a92cfb48f31241f7dad1f96fa8e66bc205",
+      "size_bytes": 1189632,
+      "build_info": {
+        "GoVersion": "go1.26.11",
+        "Path": "example.com/executables/go-version-fixture",
+        "Main": {
+          "Path": "example.com/executables/go-version-fixture",
+          "Version": "(devel)"
+        },
+        "Settings": [
+          {
+            "Key": "-buildmode",
+            "Value": "exe"
+          },
+          {
+            "Key": "-compiler",
+            "Value": "gc"
+          },
+          {
+            "Key": "-trimpath",
+            "Value": "true"
+          },
+          {
+            "Key": "DefaultGODEBUG",
+            "Value": "cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,urlstrictcolons=0"
+          },
+          {
+            "Key": "CGO_ENABLED",
+            "Value": "0"
+          },
+          {
+            "Key": "GOARCH",
+            "Value": "amd64"
+          },
+          {
+            "Key": "GOOS",
+            "Value": "darwin"
+          },
+          {
+            "Key": "GOAMD64",
+            "Value": "v1"
+          }
+        ]
+      }
+    },
+    {
+      "file": "hello_1.26_darwin_arm64",
+      "sha256": "562247f845461d5ca54578529e9725b5278a7f7d5776cc232d70459a8afeb004",
+      "size_bytes": 1161922,
+      "build_info": {
+        "GoVersion": "go1.26.11",
+        "Path": "example.com/executables/go-version-fixture",
+        "Main": {
+          "Path": "example.com/executables/go-version-fixture",
+          "Version": "(devel)"
+        },
+        "Settings": [
+          {
+            "Key": "-buildmode",
+            "Value": "exe"
+          },
+          {
+            "Key": "-compiler",
+            "Value": "gc"
+          },
+          {
+            "Key": "-trimpath",
+            "Value": "true"
+          },
+          {
+            "Key": "DefaultGODEBUG",
+            "Value": "cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,urlstrictcolons=0"
+          },
+          {
+            "Key": "CGO_ENABLED",
+            "Value": "0"
+          },
+          {
+            "Key": "GOARCH",
+            "Value": "arm64"
+          },
+          {
+            "Key": "GOOS",
+            "Value": "darwin"
+          },
+          {
+            "Key": "GOARM64",
+            "Value": "v8.0"
+          }
+        ]
+      }
+    },
+    {
+      "file": "hello_1.26_linux_amd64",
+      "sha256": "2ebbb1f64fec8024d65eb9399b5a1ef39ddbf5baa75e71376d976d91519d956d",
+      "size_bytes": 1200290,
+      "build_info": {
+        "GoVersion": "go1.26.11",
+        "Path": "example.com/executables/go-version-fixture",
+        "Main": {
+          "Path": "example.com/executables/go-version-fixture",
+          "Version": "(devel)"
+        },
+        "Settings": [
+          {
+            "Key": "-buildmode",
+            "Value": "exe"
+          },
+          {
+            "Key": "-compiler",
+            "Value": "gc"
+          },
+          {
+            "Key": "-trimpath",
+            "Value": "true"
+          },
+          {
+            "Key": "DefaultGODEBUG",
+            "Value": "cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,urlstrictcolons=0"
+          },
+          {
+            "Key": "CGO_ENABLED",
+            "Value": "0"
+          },
+          {
+            "Key": "GOARCH",
+            "Value": "amd64"
+          },
+          {
+            "Key": "GOOS",
+            "Value": "linux"
+          },
+          {
+            "Key": "GOAMD64",
+            "Value": "v1"
+          }
+        ]
+      }
+    },
+    {
+      "file": "hello_1.26_linux_arm64",
+      "sha256": "8b3a39ba8d76f5f4df461618d1cea1a9023fba58b3118d8db2f4ec80e1554bbb",
+      "size_bytes": 1245346,
+      "build_info": {
+        "GoVersion": "go1.26.11",
+        "Path": "example.com/executables/go-version-fixture",
+        "Main": {
+          "Path": "example.com/executables/go-version-fixture",
+          "Version": "(devel)"
+        },
+        "Settings": [
+          {
+            "Key": "-buildmode",
+            "Value": "exe"
+          },
+          {
+            "Key": "-compiler",
+            "Value": "gc"
+          },
+          {
+            "Key": "-trimpath",
+            "Value": "true"
+          },
+          {
+            "Key": "DefaultGODEBUG",
+            "Value": "cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,urlstrictcolons=0"
+          },
+          {
+            "Key": "CGO_ENABLED",
+            "Value": "0"
+          },
+          {
+            "Key": "GOARCH",
+            "Value": "arm64"
+          },
+          {
+            "Key": "GOOS",
+            "Value": "linux"
+          },
+          {
+            "Key": "GOARM64",
+            "Value": "v8.0"
+          }
+        ]
+      }
+    },
+    {
+      "file": "hello_1.26_windows_amd64.exe",
+      "sha256": "894afb8b5989555397927af889a1957fdee343ed372a8cdeafca32e67e1e9e82",
+      "size_bytes": 1198080,
+      "build_info": {
+        "GoVersion": "go1.26.11",
+        "Path": "example.com/executables/go-version-fixture",
+        "Main": {
+          "Path": "example.com/executables/go-version-fixture",
+          "Version": "(devel)"
+        },
+        "Settings": [
+          {
+            "Key": "-buildmode",
+            "Value": "exe"
+          },
+          {
+            "Key": "-compiler",
+            "Value": "gc"
+          },
+          {
+            "Key": "-trimpath",
+            "Value": "true"
+          },
+          {
+            "Key": "DefaultGODEBUG",
+            "Value": "cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,urlstrictcolons=0"
+          },
+          {
+            "Key": "CGO_ENABLED",
+            "Value": "0"
+          },
+          {
+            "Key": "GOARCH",
+            "Value": "amd64"
+          },
+          {
+            "Key": "GOOS",
+            "Value": "windows"
+          },
+          {
+            "Key": "GOAMD64",
+            "Value": "v1"
+          }
+        ]
+      }
+    },
+    {
+      "file": "hello_1.26_windows_arm64.exe",
+      "sha256": "5ddadb72bfd45d0e61539f1ae5d6cea8f20fe0a02d097e2a564493a40a5ef1e3",
+      "size_bytes": 1125376,
+      "build_info": {
+        "GoVersion": "go1.26.11",
+        "Path": "example.com/executables/go-version-fixture",
+        "Main": {
+          "Path": "example.com/executables/go-version-fixture",
+          "Version": "(devel)"
+        },
+        "Settings": [
+          {
+            "Key": "-buildmode",
+            "Value": "exe"
+          },
+          {
+            "Key": "-compiler",
+            "Value": "gc"
+          },
+          {
+            "Key": "-trimpath",
+            "Value": "true"
+          },
+          {
+            "Key": "DefaultGODEBUG",
+            "Value": "cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,urlstrictcolons=0"
+          },
+          {
+            "Key": "CGO_ENABLED",
+            "Value": "0"
+          },
+          {
+            "Key": "GOARCH",
+            "Value": "arm64"
+          },
+          {
+            "Key": "GOOS",
+            "Value": "windows"
+          },
+          {
+            "Key": "GOARM64",
+            "Value": "v8.0"
+          }
+        ]
+      }
+    },
+    {
+      "file": "hello_1.27_darwin_amd64",
+      "sha256": "a718bb517f89ed9d95502ead6553b133da1341220fa357c9f21b9e7e5e8a5d9c",
+      "size_bytes": 1210432,
+      "build_info": {
+        "GoVersion": "go1.27.4",
+        "Path": "example.com/executables/go-version-fixture",
+        "Main": {
+          "Path": "example.com/executables/go-version-fixture",
+          "Version": "(devel)"
+        },
+        "Settings": [
+          {
+            "Key": "-buildmode",
+            "Value": "exe"
+          },
+          {
+            "Key": "-compiler",
+            "Value": "gc"
+          },
+          {
+            "Key": "-trimpath",
+            "Value": "true"
+          },
+          {
+            "Key": "DefaultGODEBUG",
+            "Value": "cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,tracebacklabels=0,urlstrictcolons=0,x509sslcertoverrideplatform=0"
+          },
+          {
+            "Key": "CGO_ENABLED",
+            "Value": "0"
+          },
+          {
+            "Key": "GOARCH",
+            "Value": "amd64"
+          },
+          {
+            "Key": "GOOS",
+            "Value": "darwin"
+          },
+          {
+            "Key": "GOAMD64",
+            "Value": "v1"
+          }
+        ]
+      }
+    },
+    {
+      "file": "hello_1.27_darwin_arm64",
+      "sha256": "e453825704df411b6e3d0dbb2406e4f47d07604a6cfb476e3c75a4ac64746799",
+      "size_bytes": 1178754,
+      "build_info": {
+        "GoVersion": "go1.27.4",
+        "Path": "example.com/executables/go-version-fixture",
+        "Main": {
+          "Path": "example.com/executables/go-version-fixture",
+          "Version": "(devel)"
+        },
+        "Settings": [
+          {
+            "Key": "-buildmode",
+            "Value": "exe"
+          },
+          {
+            "Key": "-compiler",
+            "Value": "gc"
+          },
+          {
+            "Key": "-trimpath",
+            "Value": "true"
+          },
+          {
+            "Key": "DefaultGODEBUG",
+            "Value": "cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,tracebacklabels=0,urlstrictcolons=0,x509sslcertoverrideplatform=0"
+          },
+          {
+            "Key": "CGO_ENABLED",
+            "Value": "0"
+          },
+          {
+            "Key": "GOARCH",
+            "Value": "arm64"
+          },
+          {
+            "Key": "GOOS",
+            "Value": "darwin"
+          },
+          {
+            "Key": "GOARM64",
+            "Value": "v8.0"
+          }
+        ]
+      }
+    },
+    {
+      "file": "hello_1.27_linux_amd64",
+      "sha256": "7444dd6007c80eaa62509ad3eba31cd4b01624c2edadfabc209c115069c3fc89",
+      "size_bytes": 1216672,
+      "build_info": {
+        "GoVersion": "go1.27.4",
+        "Path": "example.com/executables/go-version-fixture",
+        "Main": {
+          "Path": "example.com/executables/go-version-fixture",
+          "Version": "(devel)"
+        },
+        "Settings": [
+          {
+            "Key": "-buildmode",
+            "Value": "exe"
+          },
+          {
+            "Key": "-compiler",
+            "Value": "gc"
+          },
+          {
+            "Key": "-trimpath",
+            "Value": "true"
+          },
+          {
+            "Key": "DefaultGODEBUG",
+            "Value": "cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,tracebacklabels=0,urlstrictcolons=0,x509sslcertoverrideplatform=0"
+          },
+          {
+            "Key": "CGO_ENABLED",
+            "Value": "0"
+          },
+          {
+            "Key": "GOARCH",
+            "Value": "amd64"
+          },
+          {
+            "Key": "GOOS",
+            "Value": "linux"
+          },
+          {
+            "Key": "GOAMD64",
+            "Value": "v1"
+          }
+        ]
+      }
+    },
+    {
+      "file": "hello_1.27_linux_arm64",
+      "sha256": "52bf26b526c8b7531d649d6e23a1ff13df7dc073196af0a7345ec1643142de0b",
+      "size_bytes": 1245344,
+      "build_info": {
+        "GoVersion": "go1.27.4",
+        "Path": "example.com/executables/go-version-fixture",
+        "Main": {
+          "Path": "example.com/executables/go-version-fixture",
+          "Version": "(devel)"
+        },
+        "Settings": [
+          {
+            "Key": "-buildmode",
+            "Value": "exe"
+          },
+          {
+            "Key": "-compiler",
+            "Value": "gc"
+          },
+          {
+            "Key": "-trimpath",
+            "Value": "true"
+          },
+          {
+            "Key": "DefaultGODEBUG",
+            "Value": "cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,tracebacklabels=0,urlstrictcolons=0,x509sslcertoverrideplatform=0"
+          },
+          {
+            "Key": "CGO_ENABLED",
+            "Value": "0"
+          },
+          {
+            "Key": "GOARCH",
+            "Value": "arm64"
+          },
+          {
+            "Key": "GOOS",
+            "Value": "linux"
+          },
+          {
+            "Key": "GOARM64",
+            "Value": "v8.0"
+          }
+        ]
+      }
+    },
+    {
+      "file": "hello_1.27_windows_amd64.exe",
+      "sha256": "942288e0beb2dec1d58695e72f889a71dc57355353bcb4864f6748ab136cdaab",
+      "size_bytes": 1216000,
+      "build_info": {
+        "GoVersion": "go1.27.4",
+        "Path": "example.com/executables/go-version-fixture",
+        "Main": {
+          "Path": "example.com/executables/go-version-fixture",
+          "Version": "(devel)"
+        },
+        "Settings": [
+          {
+            "Key": "-buildmode",
+            "Value": "exe"
+          },
+          {
+            "Key": "-compiler",
+            "Value": "gc"
+          },
+          {
+            "Key": "-trimpath",
+            "Value": "true"
+          },
+          {
+            "Key": "DefaultGODEBUG",
+            "Value": "cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,tracebacklabels=0,urlstrictcolons=0,x509sslcertoverrideplatform=0"
+          },
+          {
+            "Key": "CGO_ENABLED",
+            "Value": "0"
+          },
+          {
+            "Key": "GOARCH",
+            "Value": "amd64"
+          },
+          {
+            "Key": "GOOS",
+            "Value": "windows"
+          },
+          {
+            "Key": "GOAMD64",
+            "Value": "v1"
+          }
+        ]
+      }
+    },
+    {
+      "file": "hello_1.27_windows_arm64.exe",
+      "sha256": "de30446baa60b06d07ca2990f55a0ba3a8ed67940effb7c0288487c7a781ca5a",
+      "size_bytes": 1146880,
+      "build_info": {
+        "GoVersion": "go1.27.4",
+        "Path": "example.com/executables/go-version-fixture",
+        "Main": {
+          "Path": "example.com/executables/go-version-fixture",
+          "Version": "(devel)"
+        },
+        "Settings": [
+          {
+            "Key": "-buildmode",
+            "Value": "exe"
+          },
+          {
+            "Key": "-compiler",
+            "Value": "gc"
+          },
+          {
+            "Key": "-trimpath",
+            "Value": "true"
+          },
+          {
+            "Key": "DefaultGODEBUG",
+            "Value": "cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,tracebacklabels=0,urlstrictcolons=0,x509sslcertoverrideplatform=0"
+          },
+          {
+            "Key": "CGO_ENABLED",
+            "Value": "0"
+          },
+          {
+            "Key": "GOARCH",
+            "Value": "arm64"
+          },
+          {
+            "Key": "GOOS",
+            "Value": "windows"
+          },
+          {
+            "Key": "GOARM64",
+            "Value": "v8.0"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -73,7 +73,7 @@ class GoSBom internal constructor(
         fun readFrom(file: OpenedFile): GoSBom {
             try {
                 if (file !is ReadableSectionContainer || file !is VirtualMemoryReadable) throw SBomNotFoundException("File is not supported")
-                val vm = file.virtualMemory()
+                val vm = FileBackedMemory(file.virtualMemory(), file)
                 val vAddr: Long
                 val memSize: Long
 
@@ -151,6 +151,7 @@ class GoSBom internal constructor(
                     version = readGoString(vm, versPtr, ptrSize, bigEndian)
                     moduleInfo = readGoString(vm, modPtr, ptrSize, bigEndian)
                 }
+                if (version.isEmpty()) throw SBomNotFoundException("Go version not found")
                 // Parse module info
                 var parsedBuildInfo: GoBuildInfo? = null
 
@@ -197,10 +198,14 @@ class GoSBom internal constructor(
         }
 
         private fun searchMagic(da: DataAccessor, start: Long, size: Long): Address64 {
-            if (size <= 0) throw SBomNotFoundException("Go buildinfo magic number not found")
+            if (start < 0 || size <= 0 || size > Long.MAX_VALUE - start) {
+                throw SBomNotFoundException("Invalid Go buildinfo search range")
+            }
 
             val end = start + size
-            var currentStart = ((start + ALIGN - 1) / ALIGN) * ALIGN.toLong()
+            val padding = (ALIGN - start % ALIGN) % ALIGN
+            if (padding >= size) throw SBomNotFoundException("Go buildinfo magic number not found")
+            var currentStart = start + padding
 
             val buffer = ByteArray(SEARCH_CHUNK_SIZE)
 
@@ -208,7 +213,7 @@ class GoSBom internal constructor(
                 val remaining = end - currentStart
                 val chunkSize = minOf(SEARCH_CHUNK_SIZE.toLong(), remaining).toInt()
 
-                val n = da.readAtMost(currentStart, buffer)
+                val n = da.readAtMost(currentStart, buffer, 0, chunkSize)
                 if (n <= 0) break
 
                 val data = if (n < buffer.size) buffer.copyOf(n) else buffer
@@ -220,18 +225,18 @@ class GoSBom internal constructor(
 
                     val absolutePos = currentStart + magicIndex
 
-                    if (absolutePos + HEADER_SIZE > end) {
-                        throw SBomNotFoundException("Go buildinfo header incomplete")
-                    }
-
                     if (absolutePos % ALIGN.toLong() == 0L) {
+                        if (end - absolutePos < HEADER_SIZE) {
+                            throw SBomNotFoundException("Go buildinfo header incomplete")
+                        }
                         return Address64(absolutePos.toULong())
                     }
 
                     index = ((magicIndex + ALIGN) / ALIGN) * ALIGN
                 }
 
-                currentStart += chunkSize
+                if (n < chunkSize) break
+                currentStart += n
             }
 
             throw SBomNotFoundException("Go buildinfo magic number not found")
@@ -252,16 +257,15 @@ class GoSBom internal constructor(
             return -1
         }
 
-        private fun decodeString(da: DataAccessor, addr: Address64): Pair<String, Address64> {
+        private fun decodeString(da: FileBackedMemory, addr: Address64): Pair<String, Address64> {
             val buf = ByteArray(10)
-            da.readFully(addr, buf)
-            val (len, n) = uvarint(buf)
+            val read = da.readAtMost(addr.toLong(), buf)
+            val (len, n) = uvarint(buf.copyOf(read))
             if (n <= 0) {
                 throw GoSBomReadingException("Failed to decode string length, addr: $addr")
             }
             val nAddr = addr + n.toULong()
-            val sBuf = ByteArray(len.toInt())
-            da.readFully(nAddr, sBuf)
+            val sBuf = da.readBytes(nAddr.toLong(), len)
             val str = sBuf.decodeToString()
             return str to nAddr + len
         }
@@ -286,8 +290,12 @@ class GoSBom internal constructor(
             return 0UL to 0
         }
 
-        private fun readGoString(vm: DataAccessor, addr: Long, ptrSize: Int, bigEndian: Boolean): String {
+        private fun readGoString(vm: FileBackedMemory, addr: Long, ptrSize: Int, bigEndian: Boolean): String {
+            if (addr == 0L) return ""
             val headerSize = ptrSize * 2
+            // Older non-module binaries may keep the empty module-info string
+            // header in zero-initialized memory instead of file-backed data.
+            if (vm.availableAt(addr) < headerSize.toULong()) return ""
 
             val headerAndData = ByteArray(headerSize)
             vm.readFully(addr, headerAndData)
@@ -298,9 +306,58 @@ class GoSBom internal constructor(
             }
             val dataLen = readPtr(headerAndData, ptrSize, ptrSize, bigEndian)
 
-            val buffer = ByteArray(dataLen.toInt())
-            vm.readFully(dataAddr, buffer)
+            val buffer = vm.readBytes(dataAddr, dataLen.toULong())
             return buffer.decodeToString()
+        }
+
+        // VirtualMemoryReadable deliberately fills unmapped memory with zeroes.
+        // Build-info strings must instead end at their file-backed mapping.
+        private class FileBackedMemory(private val memory: DataAccessor, file: OpenedFile) : DataAccessor {
+            private val ranges: List<Pair<ULong, ULong>> = when (file) {
+                is ElfFile -> file.programHeaders.filter { it.pType == ElfPType.PT_LOAD }.map {
+                    it.pVaddr.value to minOf(it.pFilesz, it.pMemsz)
+                }
+                is PEFile -> file.sections.map {
+                    val base = file.windowsHeader.imageBase.value
+                    val rva = it.virtualAddress.value.toULong()
+                    val start = base + rva
+                    if (start < base) throw GoSBomReadingException("PE image address overflow")
+                    start to minOf(it.sizeOfRawData.toULong(), it.virtualSize.toULong(), 0x1_0000_0000UL - rva)
+                }
+                is MachoFile -> file.sections.map { it.header.addr.value to it.size.toULong() }
+                else -> emptyList()
+            }
+
+            fun availableAt(pos: Long): ULong {
+                if (pos < 0) return 0UL
+                val address = pos.toULong()
+                for ((start, length) in ranges) {
+                    if (address >= start && address - start < length) {
+                        return minOf(length - (address - start), (Long.MAX_VALUE - pos).toULong())
+                    }
+                }
+                return 0UL
+            }
+
+            override val size: Long get() = Long.MAX_VALUE
+
+            override fun readAtMost(pos: Long, buf: ByteArray, off: Int, len: Int): Int {
+                DataAccessor.checkReadBounds(pos, buf, off, len)
+                val count = minOf(len.toULong(), availableAt(pos)).toInt()
+                return if (count == 0) 0 else memory.readAtMost(pos, buf, off, count)
+            }
+
+            fun readBytes(pos: Long, length: ULong): ByteArray {
+                if (length > Int.MAX_VALUE.toULong() || length > availableAt(pos)) {
+                    throw GoSBomReadingException("Go string length exceeds file-backed data: $length")
+                }
+                // Mapping sizes also come from untrusted headers. Check the tail
+                // exists in the underlying file before allocating the full string.
+                if (length > 0UL) readFully(pos + length.toLong() - 1, ByteArray(1))
+                return ByteArray(length.toInt()).also { readFully(pos, it) }
+            }
+
+            override fun close() = Unit
         }
 
 

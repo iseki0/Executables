@@ -1,0 +1,29 @@
+{
+  "metadata_url": "https://go.dev/dl/?mode=json&include=all",
+  "release_history_url": "https://go.dev/doc/devel/release",
+  "verified_on": "2026-11-30",
+  "host": "linux/amd64",
+  "toolchains": [
+    {
+      "version": "go1.25.14",
+      "release_date": "2026-08-19",
+      "url": "https://go.dev/dl/go1.25.14.linux-amd64.tar.gz",
+      "sha256": "a21ae5633a269bcd7e90cf767e48225633795e99d831742cbf3397064fee7712",
+      "size_bytes": 59909419
+    },
+    {
+      "version": "go1.26.11",
+      "release_date": "2026-11-10",
+      "url": "https://go.dev/dl/go1.26.11.linux-amd64.tar.gz",
+      "sha256": "9849f4e04ee35303714e34fbc3ac8ab44ea3e448a95aa182f91e3b9b79c710ec",
+      "size_bytes": 66999944
+    },
+    {
+      "version": "go1.27.4",
+      "release_date": "2026-11-10",
+      "url": "https://go.dev/dl/go1.27.4.linux-amd64.tar.gz",
+      "sha256": "7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840",
+      "size_bytes": 70680823
+    }
+  ]
+}
