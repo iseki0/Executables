@@ -9,7 +9,7 @@ plugins {
     convention
     id("tgenerator")
     id("org.jetbrains.kotlinx.atomicfu")
-    id("com.vanniktech.maven.publish") version "0.36.0"
+    id("com.vanniktech.maven.publish") version "0.37.0"
     signing
 }
 
@@ -20,7 +20,7 @@ tasks.named("jvmTest") {
 
 tasks.named("check") {
     if (isGitHubActions && runnerOs == "Linux") {
-        dependsOn("checkLegacyAbi")
+        dependsOn("checkKotlinAbi")
     }
 }
 
@@ -42,9 +42,9 @@ val enableWindowsTargets = enableAllTargets || runnerOs == "Windows"
 val enableJsTargets = enableAllTargets
 
 kotlin {
-    @OptIn(ExperimentalAbiValidation::class)
-    abiValidation {
-        enabled = true
+    if (enableAllTargets) {
+        @OptIn(ExperimentalAbiValidation::class)
+        abiValidation()
     }
     jvm {
         compilations.configureEach {
@@ -61,6 +61,10 @@ kotlin {
             }
         }
         val mainCompilation = compilations.getByName("main")
+        mainCompilation.compileTaskProvider.configure {
+            // Keep internal JVM names stable after Kotlin 2.4 changed the default module name.
+            compilerOptions.moduleName.set("executables-files")
+        }
         this.compilations.create(
             "jpms",
             Action<KotlinJvmCompilation> {

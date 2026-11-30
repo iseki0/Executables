@@ -566,7 +566,6 @@ public final class space/iseki/executables/elf/ElfExportSymbol$Companion {
 
 public final class space/iseki/executables/elf/ElfFile : java/lang/AutoCloseable, space/iseki/executables/common/ExportSymbolContainer, space/iseki/executables/common/ImportSymbolContainer, space/iseki/executables/common/OpenedFile, space/iseki/executables/common/ReadableSectionContainer, space/iseki/executables/common/VirtualMemoryReadable {
 	public static final field Companion Lspace/iseki/executables/elf/ElfFile$Companion;
-	public synthetic fun <init> (Lspace/iseki/executables/common/DataAccessor;Lspace/iseki/executables/elf/ElfIdentification;Lspace/iseki/executables/elf/ElfEhdr;Ljava/util/List;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun close ()V
 	public final fun getEhdr ()Lspace/iseki/executables/elf/ElfEhdr;
 	public fun getExportSymbols ()Ljava/util/List;
@@ -1505,7 +1504,6 @@ public final class space/iseki/executables/macho/-MachoVMProt {
 
 public final class space/iseki/executables/macho/MachoFile : java/lang/AutoCloseable, space/iseki/executables/common/OpenedFile, space/iseki/executables/common/ReadableSectionContainer, space/iseki/executables/common/VirtualMemoryReadable {
 	public static final field Companion Lspace/iseki/executables/macho/MachoFile$Companion;
-	public synthetic fun <init> (Lspace/iseki/executables/common/DataAccessor;Lspace/iseki/executables/macho/MachoHeader;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun close ()V
 	public final fun getHeader ()Lspace/iseki/executables/macho/MachoHeader;
 	public final fun getLoaderCommands ()Lspace/iseki/executables/macho/MachoFile$LoaderCommands;
@@ -3112,7 +3110,6 @@ public final class space/iseki/executables/pe/PEExportSymbol : space/iseki/execu
 
 public final class space/iseki/executables/pe/PEFile : java/lang/AutoCloseable, space/iseki/executables/common/ExportSymbolContainer, space/iseki/executables/common/ImportSymbolContainer, space/iseki/executables/common/OpenedFile, space/iseki/executables/common/ReadableSectionContainer, space/iseki/executables/common/VirtualMemoryReadable {
 	public static final field Companion Lspace/iseki/executables/pe/PEFile$Companion;
-	public synthetic fun <init> (Lspace/iseki/executables/pe/CoffHeader;Lspace/iseki/executables/pe/StandardHeader;Lspace/iseki/executables/pe/WindowsSpecifiedHeader;Ljava/util/List;Lspace/iseki/executables/common/DataAccessor;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun close ()V
 	public final fun getCoffHeader ()Lspace/iseki/executables/pe/CoffHeader;
 	public fun getExportSymbols ()Ljava/util/List;
@@ -3908,7 +3905,6 @@ public final class space/iseki/executables/pe/vi/StringTable$Companion {
 
 public final class space/iseki/executables/sbom/GoBuildInfo {
 	public static final field Companion Lspace/iseki/executables/sbom/GoBuildInfo$Companion;
-	public fun <init> ()V
 	public final fun component1 ()Ljava/lang/String;
 	public final fun component2 ()Ljava/lang/String;
 	public final fun component3 ()Lspace/iseki/executables/sbom/GoModule;

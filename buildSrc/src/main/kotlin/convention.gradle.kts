@@ -1,3 +1,4 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
@@ -25,7 +26,7 @@ val enableWindowsTargets = enableAllTargets || runnerOs == "Windows"
 val enableJsTargets = enableAllTargets
 
 kotlin {
-    jvmToolchain(24)
+    jvmToolchain(25)
     compilerOptions {
         freeCompilerArgs.add("-Xexpect-actual-classes")
         freeCompilerArgs.add("-Xconsistent-data-class-copy-visibility")
@@ -33,7 +34,7 @@ kotlin {
     jvm {
         compilerOptions {
             jvmTarget = JvmTarget.JVM_1_8
-            freeCompilerArgs.add("-Xjvm-default=all-compatibility")
+            jvmDefault = JvmDefaultMode.ENABLE
         }
     }
     if (enableJsTargets) {

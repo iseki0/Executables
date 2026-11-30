@@ -9,11 +9,12 @@ on:
       - 'fix/*'
       - 'refactor/*'
       - 'cursor/*'
-    pull_request:
-    workflow_dispatch:
+  pull_request:
+  workflow_dispatch:
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         os: [ windows-latest, macos-latest, ubuntu-latest ]
     runs-on: ${{ matrix.os }}
@@ -55,7 +56,16 @@ jobs:
         run: ./gradlew check --stacktrace
       - name: Run build - CrossCompilation
         if: ${{ matrix.os == 'ubuntu-latest' }}
-        run: ./gradlew check --stacktrace -Pkotlin.native.enableKlibsCrossCompilation=true
+        run: ./gradlew check :executables-files:jvmJar dokkaGenerate --stacktrace -Pkotlin.native.enableKlibsCrossCompilation=true
+      - name: Upload JVM and ABI validation artifacts
+        if: ${{ always() && matrix.os == 'ubuntu-latest' }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: jvm-validation
+          path: |
+            files/build/libs/*jvm*.jar
+            files/build/kotlin/abi
+          if-no-files-found: warn
 
   tool-build:
     strategy:
